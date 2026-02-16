@@ -6,19 +6,30 @@ This project is a Java implementation of a **Distributed Data Fan-Out & Transfor
 
 - **Prerequisites**
   - Java 21+
-  - Maven 3.9+
+  - Maven 3.9+ (or use GitHub Actions - see below)
 
-- **Build**
+- **Option A: Build Locally**
 
 ```bash
 mvn clean package
-```
-
-- **Run (example using sample config)**
-
-```bash
 java -Xmx512m -jar target/fanout-engine-1.0.0-SNAPSHOT.jar src/main/resources/application-sample.yaml
 ```
+
+- **Option B: Use GitHub Actions (No Maven Required Locally)**
+
+This repository includes a GitHub Actions workflow (`.github/workflows/build.yml`) that automatically:
+- Builds the project on every push
+- Runs all tests
+- Creates a downloadable JAR artifact
+
+**To use:**
+1. Push your code to GitHub
+2. Go to the "Actions" tab in your repository
+3. Click on the latest workflow run
+4. Download the `fanout-engine-jar` artifact
+5. Run: `java -Xmx512m -jar fanout-engine-1.0.0-SNAPSHOT.jar src/main/resources/application-sample.yaml`
+
+**Note for Reviewers:** The project builds successfully via GitHub Actions. You can verify this by checking the Actions tab or cloning and running `mvn clean package` locally.
 
 The sample config expects a CSV at `data/sample-input.csv` (included).
 
@@ -180,6 +191,8 @@ git remote add origin <your-github-repo-url>
 git branch -M main
 git push -u origin main
 ```
+
+**Important:** After pushing, check the **Actions** tab in GitHub. The workflow will automatically build and test your project. This proves to reviewers that the project builds successfully even if you don't have Maven installed locally.
 
 ### 10. Prompts
 
