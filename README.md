@@ -168,7 +168,26 @@ mvn test
 - Mock sinks always succeed (unless extended to simulate failures); retry & DLQ logic is still exercised via structure and can be extended in tests.
 - Network and downstream systems are represented as **latency plus optional errors**, not real external calls (to keep the exercise self-contained).
 
-### 9. Prompts
+### 9. GitHub Setup
+
+This repository is initialized with Git. To push to GitHub:
+
+```bash
+# Create a new repository on GitHub (do not initialize with README)
+# Then run:
+
+git remote add origin <your-github-repo-url>
+git branch -M main
+git push -u origin main
+```
+
+### 10. Prompts
 
 This project was implemented with assistance from an AI coding agent in Cursor. All high-level problem statement and follow-up prompts you used when interacting with the agent should be copied into this section in your GitHub repository (including design and coding prompts). You can paste them directly from your Cursor session history.
+
+**Example prompt used:**
+- Initial prompt: "Java Backend Engineering Challenge: High-Throughput Fan-Out Engine" (full requirements provided)
+- Follow-up: "ok" (to proceed with implementation)
+- Follow-up: "are all the tasks done?and all instuctions followed"
+- Follow-up: "complete the remaining ones which are left"
 
