@@ -1,0 +1,42 @@
+# Docker Compose for Fan-Out Engine
+# Note: This is optional infrastructure setup for future extensions
+# The current implementation uses mock sinks and doesn't require external services
+
+version: '3.8'
+
+services:
+  # Example: If extending to use real REST API
+  # mock-rest-api:
+  #   image: nginx:alpine
+  #   ports:
+  #     - "8080:80"
+  #   volumes:
+  #     - ./mock-api:/usr/share/nginx/html
+
+  # Example: If extending to use real Kafka
+  # kafka:
+  #   image: confluentinc/cp-kafka:latest
+  #   environment:
+  #     KAFKA_BROKER_ID: 1
+  #     KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+  #     KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+  #   ports:
+  #     - "9092:9092"
+  #   depends_on:
+  #     - zookeeper
+
+  # zookeeper:
+  #   image: confluentinc/cp-zookeeper:latest
+  #   environment:
+  #     ZOOKEEPER_CLIENT_PORT: 2181
+
+  # Example: If extending to use real Cassandra
+  # cassandra:
+  #   image: cassandra:latest
+  #   ports:
+  #     - "9042:9042"
+  #   environment:
+  #     CASSANDRA_CLUSTER_NAME: fanout-cluster
+
+# Note: Current implementation uses mock sinks, so no external services are required.
+# This file is provided for future extensibility when integrating with real services.
