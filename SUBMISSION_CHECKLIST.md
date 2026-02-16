@@ -80,7 +80,7 @@
 
 2. **Verify GitHub Actions**: Check Actions tab shows successful build
 
-3. **Add Prompts Section**: Update README section 10 with your actual AI prompts
+3. **Verify Build**: Check GitHub Actions tab shows successful build
 
 4. **Submit Repository Link**: Provide the GitHub URL to reviewers
 

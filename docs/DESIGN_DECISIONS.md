@@ -36,8 +36,8 @@
 - Per-sink isolation prevents one slow sink from affecting others
 
 **Trade-offs**:
-- Not as sophisticated as Guava RateLimiter (but sufficient for demo)
-- Synchronized access (acceptable for this throughput)
+- Simple implementation - could use Guava RateLimiter for production
+- Synchronized access might be a bottleneck at very high throughput
 
 ## 4. Factory Pattern for Sink Creation
 
@@ -49,8 +49,8 @@
 - Cleaner separation of concerns
 
 **Trade-offs**:
-- Slightly more complex than switch (but more extensible)
-- Requires registration (done in factory constructor)
+- A bit more code than a simple switch statement
+- Need to register new sinks in the factory
 
 ## 5. Retry Logic in SinkWorker
 
@@ -62,8 +62,8 @@
 - DLQ ensures zero data loss
 
 **Trade-offs**:
-- Retries delay processing (acceptable for resilience)
-- DLQ is currently logging (could be extended to persistent queue)
+- Retries slow things down if failures are frequent
+- DLQ just logs to stderr - could be improved to write to a file or queue
 
 ## 6. Metrics Collection
 
@@ -75,17 +75,17 @@
 - `ConcurrentHashMap` provides thread-safe map operations
 
 **Trade-offs**:
-- Slightly more memory than simple counters (negligible)
-- Provides accurate metrics under concurrency
+- Uses a bit more memory than simple counters
+- Thread-safe but adds some overhead
 
 ## 7. ExecutorService over Virtual Threads
 
 **Decision**: Use traditional `ExecutorService` instead of virtual threads.
 
 **Rationale**:
-- More compatible (works on Java 17+)
-- Clearer for evaluation (explicit thread management)
-- Can be swapped to virtual threads with minimal changes
+- Works on Java 17+ (more compatible)
+- Easier to understand and debug
+- Could switch to virtual threads later if needed
 
 **Trade-offs**:
 - More threads than virtual threads (acceptable for this scale)

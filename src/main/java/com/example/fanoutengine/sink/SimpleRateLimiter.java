@@ -3,8 +3,8 @@ package com.example.fanoutengine.sink;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Simple token-bucket style rate limiter.
- * Not production-grade but sufficient for demonstrating throttling.
+ * Token-bucket style rate limiter.
+ * Simple implementation for throttling requests per sink.
  */
 public class SimpleRateLimiter {
 

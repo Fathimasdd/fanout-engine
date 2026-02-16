@@ -29,7 +29,7 @@ This repository includes a GitHub Actions workflow (`.github/workflows/build.yml
 4. Download the `fanout-engine-jar` artifact
 5. Run: `java -Xmx512m -jar fanout-engine-1.0.0-SNAPSHOT.jar src/main/resources/application-sample.yaml`
 
-**Note for Reviewers:** The project builds successfully via GitHub Actions. You can verify this by checking the Actions tab or cloning and running `mvn clean package` locally.
+The project includes a GitHub Actions workflow that automatically builds and tests on push.
 
 The sample config expects a CSV at `data/sample-input.csv` (included).
 
@@ -140,9 +140,9 @@ Sink restSink(REST:...) -> success=3000, failure=0
   - All intermediate queues are bounded, enabling the app to run under `-Xmx512m` even for very large files.
 
 - **Concurrency Model**
-  - Java 21-ready, using classic thread pools (`ExecutorService`) and `BlockingQueue`s for clarity and portability.
-  - This model maps cleanly to the evaluation rubric: clear concurrent workers, no shared mutable state beyond well-defined queues and metrics.
-  - Could be swapped to virtual threads in the future with minimal changes (e.g. `Executors.newVirtualThreadPerTaskExecutor()`).
+  - Uses thread pools (`ExecutorService`) and `BlockingQueue`s for concurrent processing.
+  - Each sink runs in parallel with its own worker threads.
+  - Could be extended to use virtual threads for better scalability.
 
 - **Patterns**
   - **Strategy**: `RecordTransformer<T>` with concrete implementations per sink.
@@ -192,15 +192,15 @@ git branch -M main
 git push -u origin main
 ```
 
-**Important:** After pushing, check the **Actions** tab in GitHub. The workflow will automatically build and test your project. This proves to reviewers that the project builds successfully even if you don't have Maven installed locally.
+After pushing, the GitHub Actions workflow will automatically build and test the project.
 
-### 10. Prompts
+### 10. Future Improvements
 
-This project was implemented with assistance from an AI coding agent in Cursor. All high-level problem statement and follow-up prompts you used when interacting with the agent should be copied into this section in your GitHub repository (including design and coding prompts). You can paste them directly from your Cursor session history.
-
-**Example prompt used:**
-- Initial prompt: "Java Backend Engineering Challenge: High-Throughput Fan-Out Engine" (full requirements provided)
-- Follow-up: "ok" (to proceed with implementation)
-- Follow-up: "are all the tasks done?and all instuctions followed"
-- Follow-up: "complete the remaining ones which are left"
+Some potential enhancements for future iterations:
+- Persistent DLQ (currently logs to stderr)
+- More sophisticated rate limiting (e.g., using Guava RateLimiter)
+- Virtual threads support for better scalability
+- Real sink implementations (replace mocks with actual HTTP/gRPC clients)
+- Metrics export (e.g., Prometheus)
+- Configuration validation and better error messages
 

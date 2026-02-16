@@ -4,10 +4,8 @@ import com.example.fanoutengine.core.Record;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
- * Simulates transforming a Record into a Protobuf payload.
- * <p>
- * For this exercise we simply serialize the record fields to a compact JSON byte[].
- * In a real system this would use generated Protobuf classes.
+ * Transforms a Record into a Protobuf-like payload.
+ * Currently serializes to JSON bytes - in production would use actual Protobuf.
  */
 public class ProtobufSinkTransformer implements RecordTransformer<byte[]> {
 

@@ -18,9 +18,7 @@ import java.util.function.Function;
 
 /**
  * Factory for creating sinks and transformers.
- * <p>
- * This allows adding new sink types without modifying the orchestrator.
- * Simply register a new sink/transformer pair via registerSinkFactory().
+ * Allows adding new sink types without modifying the orchestrator.
  */
 public class SinkFactory {
 
@@ -53,11 +51,7 @@ public class SinkFactory {
     }
 
     /**
-     * Register a new sink type. This allows extensibility without modifying the orchestrator.
-     *
-     * @param type           sink type
-     * @param sinkCreator    function to create the sink
-     * @param transformerCreator function to create the transformer
+     * Register a new sink type.
      */
     public void registerSinkFactory(SinkConfig.SinkType type,
                                     Function<SinkConfig, Sink<?>> sinkCreator,

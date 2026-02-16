@@ -5,9 +5,8 @@ import com.example.fanoutengine.core.Record;
 import java.util.Map;
 
 /**
- * Transforms a Record into a map suitable for wide-column databases.
- * <p>
- * For this exercise we simply return the fields map as-is.
+ * Transforms a Record into a map for wide-column databases.
+ * Returns the fields map directly.
  */
 public class WideColumnMapTransformer implements RecordTransformer<Map<String, Object>> {
 
