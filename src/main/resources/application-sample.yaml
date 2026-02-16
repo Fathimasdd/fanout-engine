@@ -1,0 +1,39 @@
+inputFilePath: "data/sample-input.csv"
+inputFormat: "csv"
+producerBufferSize: 10000
+maxRetries: 3
+metricsIntervalSeconds: 5
+
+sinks:
+  - name: "restSink"
+    type: "REST"
+    endpoint: "https://mock-rest-endpoint.local/api"
+    rateLimitPerSecond: 50
+    workerThreads: 4
+    bufferSize: 5000
+    enabled: true
+
+  - name: "grpcSink"
+    type: "GRPC"
+    endpoint: "grpc://mock-grpc-endpoint.local"
+    rateLimitPerSecond: 200
+    workerThreads: 4
+    bufferSize: 5000
+    enabled: true
+
+  - name: "mqSink"
+    type: "MESSAGE_QUEUE"
+    endpoint: "topic://mock-topic"
+    rateLimitPerSecond: 500
+    workerThreads: 2
+    bufferSize: 5000
+    enabled: true
+
+  - name: "wideColumnSink"
+    type: "WIDE_COLUMN_DB"
+    endpoint: "table://mock-table"
+    rateLimitPerSecond: 1000
+    workerThreads: 4
+    bufferSize: 5000
+    enabled: true
+
